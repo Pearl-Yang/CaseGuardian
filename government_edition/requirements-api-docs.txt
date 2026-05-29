@@ -1,0 +1,5 @@
+# QingLang Legal Platform - Flask API Documentation
+# Requirements for API Documentation Server
+
+flask>=2.3.0
+flask-cors>=4.0.0

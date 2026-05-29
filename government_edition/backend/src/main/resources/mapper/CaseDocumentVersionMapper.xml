@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.CaseDocumentVersionMapper">
+    
+    <!-- 查询文档的所有历史版本（按提交时间倒序） -->
+    <select id="selectVersionHistory" resultType="com.legal.government.entity.CaseDocumentVersion">
+        SELECT * FROM case_document_version
+        WHERE document_id = #{documentId}
+          AND deleted = 0
+        <if test="orderByVersion != null and orderByVersion">
+            ORDER BY version_number DESC, submit_time DESC
+        </if>
+        <if test="orderByVersion == null or !orderByVersion">
+            ORDER BY submit_time DESC
+        </if>
+    </select>
+    
+    <!-- 查询文档的最新版本 -->
+    <select id="selectLatestVersion" resultType="com.legal.government.entity.CaseDocumentVersion">
+        SELECT * FROM case_document_version
+        WHERE document_id = #{documentId}
+          AND deleted = 0
+        ORDER BY version_number DESC, submit_time DESC
+        LIMIT 1
+    </select>
+    
+    <!-- 查询两个版本之间的所有版本 -->
+    <select id="selectVersionsBetween" resultType="com.legal.government.entity.CaseDocumentVersion">
+        SELECT * FROM case_document_version
+        WHERE document_id = #{documentId}
+          AND version_number <![CDATA[ >= ]]> #{versionFrom}
+          AND version_number <![CDATA[ <= ]]> #{versionTo}
+          AND deleted = 0
+        ORDER BY version_number ASC
+    </select>
+    
+    <!-- 查询案件的所有文档最新版本（用于批量对比） -->
+    <select id="selectLatestVersionsByCaseId" resultType="com.legal.government.entity.CaseDocumentVersion">
+        SELECT v.* 
+        FROM case_document_version v
+        INNER JOIN (
+            SELECT document_id, MAX(version_number) AS max_version
+            FROM case_document_version
+            WHERE case_id = #{caseId}
+              AND deleted = 0
+            GROUP BY document_id
+        ) latest ON v.document_id = latest.document_id 
+                AND v.version_number = latest.max_version
+        WHERE v.deleted = 0
+    </select>
+    
+    <!-- 查询某时间段内提交的所有文档版本 -->
+    <select id="selectVersionsInTimeRange" resultType="com.legal.government.entity.CaseDocumentVersion">
+        SELECT v.* 
+        FROM case_document_version v
+        INNER JOIN case_document d ON v.document_id = d.id
+        WHERE d.case_id = #{caseId}
+          AND v.submit_time <![CDATA[ >= ]]> #{startTime}
+          AND v.submit_time <![CDATA[ <= ]]> #{endTime}
+          AND v.deleted = 0
+          AND d.deleted = 0
+        ORDER BY v.submit_time DESC
+    </select>
+    
+    <!-- 根据文档ID和版本号查询指定版本 -->
+    <select id="selectVersionByDocumentIdAndVersion" resultType="com.legal.government.entity.CaseDocumentVersion">
+        SELECT * FROM case_document_version
+        WHERE document_id = #{documentId}
+          AND version_number = #{versionNumber}
+          AND deleted = 0
+        LIMIT 1
+    </select>
+    
+</mapper>

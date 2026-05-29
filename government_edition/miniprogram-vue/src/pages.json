@@ -1,0 +1,35 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "检管家" } },
+    { "path": "pages/case/index", "style": { "navigationBarTitleText": "案件管理" } },
+    { "path": "pages/warning/index", "style": { "navigationBarTitleText": "风险预警" } },
+    { "path": "pages/profile/index", "style": { "navigationBarTitleText": "个人中心" } },
+    { "path": "pages/dashboard/index", "style": { "navigationBarTitleText": "数据看板" } },
+    { "path": "pages/case/detail/index", "style": { "navigationBarTitleText": "案件详情" } },
+    { "path": "pages/rule/index", "style": { "navigationBarTitleText": "规则配置" } },
+    { "path": "pages/assessment/index", "style": { "navigationBarTitleText": "质量评查" } },
+    { "path": "pages/assessment/self/index", "style": { "navigationBarTitleText": "案件自查" } },
+    { "path": "pages/assessment/intelligent/index", "style": { "navigationBarTitleText": "智能评查" } },
+    { "path": "pages/document/index", "style": { "navigationBarTitleText": "文书管理" } },
+    { "path": "pages/asset/index", "style": { "navigationBarTitleText": "财物管理" } },
+    { "path": "pages/supervision/index", "style": { "navigationBarTitleText": "协同监督" } },
+    { "path": "pages/user/index", "style": { "navigationBarTitleText": "用户管理" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "检管家",
+    "navigationBarBackgroundColor": "#1a365d",
+    "backgroundColor": "#f5f7fa"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1a365d",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "static/home.png", "selectedIconPath": "static/home-active.png" },
+      { "pagePath": "pages/case/index", "text": "案件", "iconPath": "static/case.png", "selectedIconPath": "static/case-active.png" },
+      { "pagePath": "pages/warning/index", "text": "预警", "iconPath": "static/warning.png", "selectedIconPath": "static/warning-active.png" },
+      { "pagePath": "pages/profile/index", "text": "我的", "iconPath": "static/profile.png", "selectedIconPath": "static/profile-active.png" }
+    ]
+  }
+}

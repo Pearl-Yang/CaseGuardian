@@ -1,0 +1,44 @@
+<view class="rank-container">
+  <view class="tabs">
+    <view class="tab {{ activeTab === 'total' ? 'active' : '' }}" bindtap="switchTab" data-tab="total">
+      总排行
+    </view>
+    <view class="tab {{ activeTab === 'weekly' ? 'active' : '' }}" bindtap="switchTab" data-tab="weekly">
+      周排行
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="rank-list" wx:if="{{ activeTab === 'total' }}">
+    <view class="rank-item" wx:for="{{ totalRank }}" wx:key="id">
+      <view class="rank-number rank-{{ index + 1 }}">{{ index + 1 }}</view>
+      <view class="user-avatar">
+        <image src="{{ item.avatar || '/static/default-avatar.png' }}" mode="aspectFill"></image>
+      </view>
+      <view class="user-info">
+        <view class="user-name">{{ item.username }}</view>
+        <view class="user-school">{{ item.school }}</view>
+      </view>
+      <view class="user-score">
+        <text class="score">{{ item.score }}</text>
+        <text class="correct-rate">正确率 {{ item.correctRate }}%</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <scroll-view scroll-y class="rank-list" wx:if="{{ activeTab === 'weekly' }}">
+    <view class="rank-item" wx:for="{{ weeklyRank }}" wx:key="id">
+      <view class="rank-number rank-{{ index + 1 }}">{{ index + 1 }}</view>
+      <view class="user-avatar">
+        <image src="{{ item.avatar || '/static/default-avatar.png' }}" mode="aspectFill"></image>
+      </view>
+      <view class="user-info">
+        <view class="user-name">{{ item.username }}</view>
+        <view class="user-school">{{ item.school }}</view>
+      </view>
+      <view class="user-score">
+        <text class="score">{{ item.score }}</text>
+        <text class="correct-rate">正确率 {{ item.correctRate }}%</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

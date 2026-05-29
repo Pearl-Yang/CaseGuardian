@@ -1,0 +1,92 @@
+# 案卡回填系统配置文件
+
+# ==================== LLM配置 ====================
+# 支持 OpenAI / 文心一言 / 本地模型
+
+# 是否启用LLM
+llm.enabled=true
+
+# OpenAI配置
+llm.api.key=your-api-key-here
+llm.api.endpoint=https://api.openai.com/v1
+llm.model.default=gpt-4
+llm.model.alternative=gpt-3.5-turbo
+
+# 备用：文心一言（如需使用，注释掉OpenAI，取消注释以下配置）
+# llm.provider=ernie
+# llm.api.key=your-ernie-api-key
+# llm.api.endpoint=https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat
+
+# 备用：本地模型（如ChatGLM）
+# llm.provider=local
+# llm.api.endpoint=http://localhost:8000/v1
+
+# ==================== 请求参数 ====================
+llm.timeout.ms=30000
+llm.max.retries=3
+llm.temperature=0.1  # 低温度保证提取稳定性
+llm.max.tokens=2000
+
+# ==================== 成本控制 ====================
+# 是否启用缓存（减少重复调用）
+llm.cache.enabled=true
+llm.cache.ttl.minutes=60
+
+# 批量处理时并发数
+llm.concurrent.requests=5
+
+# 每案最大LLM调用次数（成本控制）
+llm.max.calls.per.case=10
+
+# ==================== 置信度阈值 ====================
+# 自动回填置信度阈值（低于此值需人工审核）
+auto.fill.confidence.threshold=0.70
+
+# 低置信度预警阈值
+low.confidence.threshold=0.80
+
+# 高置信度自动通过阈值
+high.confidence.threshold=0.95
+
+# ==================== 文档解析 ====================
+# 支持的文件类型
+document.allowed.extensions=.pdf,.docx,.doc,.jpg,.jpeg,.png
+
+# 单个文件最大大小（MB）
+document.max.size.mb=10
+
+# 是否启用OCR（扫描件识别）
+ocr.enabled=true
+# OCR引擎：tesseract/baidu/paddle
+ocr.engine=paddle
+
+# ==================== 回填策略 ====================
+# 默认回填策略：auto(自动)/manual(手动)
+fill.default.strategy=auto
+
+# 是否启用版本管理
+fill.versioning.enabled=true
+
+# 保留的历史版本数量
+fill.max.history.versions=10
+
+# ==================== 通知配置 ====================
+# 低置信度是否发送通知
+notification.low.confidence.enabled=true
+
+# 通知方式：email/sms/enterprise-wechat
+notification.channels=enterprise-wechat
+
+# ==================== 数据库配置（外部） ====================
+# 请参考 application.yml
+spring.datasource.url=jdbc:mysql://localhost:3306/legal_card_fill?useSSL=false&serverTimezone=Asia/Shanghai
+spring.datasource.username=root
+spring.datasource.password=123456
+
+spring.redis.host=localhost
+spring.redis.port=6379
+
+# ==================== 日志配置 ====================
+logging.level.com.legal.government.service.cardfill=DEBUG
+logging.level.com.legal.government.service.nlp=INFO
+logging.file.name=logs/cardfill.log

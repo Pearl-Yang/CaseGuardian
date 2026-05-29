@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.university.mapper.PropertyInventoryMapper">
+
+    <!-- 根据清单ID查询所有明细 -->
+    <select id="selectItemsByInventoryId" resultType="com.legal.university.entity.InventoryItem">
+        SELECT id, inventory_id, item_no, property_name, specification, quantity, unit,
+               owner, acquire_method, identifier, status_remark, keep_status, acquire_time,
+               storage_location, ownership_nature, disposal_status, disposal_basis,
+               disposal_result, disposal_amount, create_time, version, deleted
+        FROM inventory_item
+        WHERE inventory_id = #{inventoryId}
+          AND deleted = 0
+        ORDER BY item_no ASC
+    </select>
+
+    <!-- 批量插入明细 -->
+    <insert id="insertBatchItems">
+        INSERT INTO inventory_item (
+            inventory_id, item_no, property_name, specification, quantity, unit,
+            owner, acquire_method, identifier, status_remark, keep_status, acquire_time,
+            storage_location, ownership_nature, disposal_status, disposal_basis,
+            disposal_result, disposal_amount, create_time, version, deleted
+        ) VALUES
+        <foreach collection="items" item="item" separator=",">
+            (
+                #{item.inventoryId}, #{item.itemNo}, #{item.propertyName}, #{item.specification},
+                #{item.quantity}, #{item.unit}, #{item.owner}, #{item.acquireMethod},
+                #{item.identifier}, #{item.statusRemark}, #{item.keepStatus}, #{item.acquireTime},
+                #{item.storageLocation}, #{item.ownershipNature}, #{item.disposalStatus},
+                #{item.disposalBasis}, #{item.disposalResult}, #{item.disposalAmount},
+                #{item.createTime}, #{item.version}, #{item.deleted}
+            )
+        </foreach>
+    </insert>
+
+    <!-- 根据清单ID删除所有明细（逻辑删除） -->
+    <update id="deleteItemsByInventoryId">
+        UPDATE inventory_item
+        SET deleted = 1, update_time = NOW()
+        WHERE inventory_id = #{inventoryId}
+          AND deleted = 0
+    </update>
+
+</mapper>

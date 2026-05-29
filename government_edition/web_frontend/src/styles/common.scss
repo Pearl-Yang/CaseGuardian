@@ -1,0 +1,677 @@
+// 检管家 - 公共样式
+@import './variables.scss';
+
+// ==================== Reset & Base ====================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $text-primary;
+  background-color: $bg-gray;
+  min-height: 100vh;
+}
+
+a {
+  color: $primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $primary-light;
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+// ==================== 布局 ====================
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+// ==================== Flex & Grid ====================
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.gap-sm { gap: $spacing-sm; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-lg; }
+.gap-xl { gap: $spacing-xl; }
+
+// ==================== 文字 ====================
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: $text-primary; }
+.text-secondary { color: $text-secondary; }
+.text-muted { color: $text-muted; }
+.text-light { color: $text-light; }
+.text-accent { color: $primary; }
+.text-success { color: $success; }
+.text-warning { color: $warning; }
+.text-error { color: $error; }
+
+.font-medium { font-weight: $font-weight-medium; }
+.font-semibold { font-weight: $font-weight-semibold; }
+.font-bold { font-weight: $font-weight-bold; }
+
+.text-sm { font-size: $font-size-sm; }
+.text-base { font-size: $font-size-base; }
+.text-lg { font-size: $font-size-lg; }
+.text-xl { font-size: $font-size-xl; }
+.text-2xl { font-size: $font-size-2xl; }
+
+// ==================== 认证页面通用样式 ====================
+
+// 背景容器
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  background: $gradient-hero;
+  overflow: hidden;
+}
+
+// 背景装饰
+.auth-bg-decoration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  .decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+
+    &.circle-1 {
+      width: 600px;
+      height: 600px;
+      top: -200px;
+      right: -100px;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    &.circle-2 {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      left: -100px;
+      animation: float 15s ease-in-out infinite reverse;
+    }
+
+    &.circle-3 {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      left: 30%;
+      animation: float 10s ease-in-out infinite;
+    }
+
+    &.circle-4 {
+      width: 150px;
+      height: 150px;
+      bottom: 30%;
+      right: 20%;
+      animation: pulse 4s ease-in-out infinite;
+    }
+  }
+}
+
+// 左侧品牌区域
+.auth-brand {
+  flex: 0 0 45%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: $spacing-3xl;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: $breakpoint-lg) {
+    display: none;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-2xl;
+
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      background: $gradient-button;
+      border-radius: $radius-xl;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: $shadow-button;
+    }
+
+    .logo-text {
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-bold;
+      color: $text-light;
+      letter-spacing: 2px;
+    }
+  }
+
+  .brand-slogan {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    color: $text-light;
+    line-height: 1.3;
+    margin-bottom: $spacing-lg;
+
+    .highlight {
+      background: linear-gradient(135deg, $primary-lighter, $accent-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  .brand-desc {
+    font-size: $font-size-lg;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    max-width: 480px;
+  }
+
+  .brand-features {
+    display: flex;
+    gap: $spacing-xl;
+    margin-top: $spacing-3xl;
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: $font-size-sm;
+
+      .feature-icon {
+        width: 32px;
+        height: 32px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: $radius-full;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+}
+
+// 右侧表单区域
+.auth-form-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+  position: relative;
+  z-index: 1;
+}
+
+// 认证卡片
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: $bg-card;
+  border-radius: $radius-2xl;
+  padding: $spacing-2xl;
+  box-shadow: $shadow-card;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-xl;
+    border-radius: $radius-xl;
+  }
+}
+
+// Tab切换
+.auth-tabs {
+  display: flex;
+  background: $bg-gray;
+  border-radius: $radius-lg;
+  padding: $spacing-xs;
+  margin-bottom: $spacing-xl;
+  position: relative;
+
+  .tab-item {
+    flex: 1;
+    padding: $spacing-md $spacing-lg;
+    text-align: center;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    color: $text-secondary;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: color $transition-fast;
+    border-radius: $radius-md;
+
+    &.active {
+      color: $text-primary;
+    }
+  }
+
+  .tab-indicator {
+    position: absolute;
+    top: $spacing-xs;
+    left: $spacing-xs;
+    width: calc(50% - #{$spacing-xs});
+    height: calc(100% - #{$spacing-xs * 2});
+    background: $bg-card;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    transition: transform $transition-base;
+    z-index: 0;
+
+    &.to-right {
+      transform: translateX(100%);
+    }
+  }
+}
+
+// 表单项
+.form-item {
+  margin-bottom: $spacing-lg;
+
+  .form-label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+  }
+
+  .form-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 $spacing-md;
+    border: 1px solid #e2e8f0;
+    border-radius: $radius-lg;
+    font-size: $font-size-base;
+    color: $text-primary;
+    transition: all $transition-fast;
+    background: $bg-card;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    }
+
+    &.error {
+      border-color: $error;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba($error, 0.1);
+      }
+    }
+
+    &.success {
+      border-color: $success;
+    }
+
+    &.disabled {
+      background: $bg-gray;
+      cursor: not-allowed;
+    }
+  }
+
+  .input-with-button {
+    display: flex;
+    gap: $spacing-sm;
+
+    .form-input {
+      flex: 1;
+    }
+
+    .code-button {
+      flex-shrink: 0;
+      width: 120px;
+      height: 48px;
+      background: $bg-gray;
+      border: 1px solid #e2e8f0;
+      border-radius: $radius-lg;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $primary;
+      transition: all $transition-fast;
+
+      &:hover:not(:disabled) {
+        background: rgba($primary, 0.05);
+      }
+
+      &:disabled {
+        color: $text-muted;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .error-text {
+    font-size: $font-size-xs;
+    color: $error;
+    margin-top: $spacing-xs;
+  }
+}
+
+// 密码强度指示器
+.password-strength {
+  display: flex;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+
+  .strength-bar {
+    flex: 1;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: $radius-full;
+    transition: background $transition-fast;
+
+    &.active {
+      &.weak { background: $error; }
+      &.medium { background: $warning; }
+      &.strong { background: $success; }
+    }
+  }
+
+  .strength-text {
+    font-size: $font-size-xs;
+    margin-top: $spacing-xs;
+
+    &.weak { color: $error; }
+    &.medium { color: $warning; }
+    &.strong { color: $success; }
+  }
+}
+
+// 记住我 & 忘记密码
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xl;
+
+  .remember-me {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: $primary;
+    }
+  }
+
+  .forgot-link {
+    font-size: $font-size-sm;
+    color: $primary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// 提交按钮
+.submit-button {
+  width: 100%;
+  height: 52px;
+  background: $gradient-button;
+  color: $text-light;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-lg;
+  transition: all $transition-fast;
+  box-shadow: $shadow-button;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity $transition-fast;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px 0 rgba($primary, 0.4);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  &.loading {
+    color: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      top: 50%;
+      left: 50%;
+      margin: -12px 0 0 -12px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: $text-light;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+}
+
+// 第三方登录
+.third-party-login {
+  margin-top: $spacing-xl;
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    span {
+      font-size: $font-size-sm;
+      color: $text-muted;
+    }
+  }
+
+  .third-party-buttons {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-lg;
+
+    .third-btn {
+      width: 48px;
+      height: 48px;
+      background: $bg-gray;
+      border-radius: $radius-full;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all $transition-fast;
+
+      &:hover {
+        background: rgba($primary, 0.1);
+        transform: translateY(-2px);
+      }
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}
+
+// 底部链接
+.auth-footer {
+  text-align: center;
+  margin-top: $spacing-xl;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+
+  a {
+    color: $primary;
+    font-weight: $font-weight-medium;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// 协议勾选
+.agreement-check {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+
+  input[type="checkbox"] {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: $primary;
+  }
+
+  a {
+    color: $primary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ==================== 动画 ====================
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(3deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(20px) rotate(-3deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.03; transform: scale(1); }
+  50% { opacity: 0.06; transform: scale(1.05); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out;
+}

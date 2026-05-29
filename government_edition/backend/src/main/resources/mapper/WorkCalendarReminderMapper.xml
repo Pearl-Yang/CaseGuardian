@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.WorkCalendarReminderMapper">
+
+    <!-- 获取用户在指定日期范围内的提醒 -->
+    <select id="selectByUserIdAndDateRange" resultType="com.legal.government.entity.WorkCalendarReminder">
+        SELECT * FROM work_calendar_reminder
+        WHERE user_id = #{userId}
+          AND event_date BETWEEN #{startDate} AND #{endDate}
+          AND deleted = 0
+        ORDER BY event_date ASC, event_time ASC
+    </select>
+
+    <!-- 获取用户在指定日期的提醒 -->
+    <select id="selectByUserIdAndDate" resultType="com.legal.government.entity.WorkCalendarReminder">
+        SELECT * FROM work_calendar_reminder
+        WHERE user_id = #{userId}
+          AND event_date = #{eventDate}
+          AND deleted = 0
+        ORDER BY event_time ASC
+    </select>
+
+    <!-- 获取案件关联的提醒 -->
+    <select id="selectByCaseId" resultType="com.legal.government.entity.WorkCalendarReminder">
+        SELECT * FROM work_calendar_reminder
+        WHERE case_id = #{caseId}
+          AND deleted = 0
+        ORDER BY event_date ASC, event_time ASC
+    </select>
+
+    <!-- 获取用户即将到期的提醒 -->
+    <select id="selectUpcomingReminders" resultType="com.legal.government.entity.WorkCalendarReminder">
+        SELECT * FROM work_calendar_reminder
+        WHERE user_id = #{userId}
+          AND event_date BETWEEN #{currentTime} AND DATE_ADD(#{currentTime}, INTERVAL 7 DAY)
+          AND status = 'ACTIVE'
+          AND deleted = 0
+        ORDER BY event_date ASC, event_time ASC
+    </select>
+
+    <!-- 获取待提醒的提醒列表 -->
+    <select id="selectPendingReminders" resultType="com.legal.government.entity.WorkCalendarReminder">
+        SELECT * FROM work_calendar_reminder
+        WHERE reminder_enabled = true
+          AND is_reminded = false
+          AND status = 'ACTIVE'
+          AND deleted = 0
+        ORDER BY event_date ASC, event_time ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,19 @@
+# node_modules
+node_modules/
+
+# 环境变量
+.env
+
+# 构建输出
+dist/
+.unpackage/
+
+# IDE
+.idea
+.vscode
+
+# 系统
+.DS_Store
+
+# 日志
+*.log

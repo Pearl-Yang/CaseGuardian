@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.CaseDeadlineMapper">
+
+    <!-- 根据案件ID查询所有期限节点 -->
+    <select id="selectByCaseId" resultType="com.legal.government.entity.CaseDeadline">
+        SELECT * FROM case_deadline
+        WHERE case_id = #{caseId}
+        ORDER BY stage_code ASC, node_order ASC
+    </select>
+
+    <!-- 查询即将到期的期限（指定天数内） -->
+    <select id="selectUpcomingDeadlines" resultType="com.legal.government.entity.CaseDeadline">
+        SELECT cd.* FROM case_deadline cd
+        INNER JOIN case_info ci ON ci.id = cd.case_id
+        WHERE cd.deadline_date BETWEEN #{startDate} AND #{endDate}
+          AND cd.status = 'PENDING'
+          AND ci.status != 'CLOSED'
+          AND ci.status != 'ARCHIVED'
+          AND cd.deleted = 0
+          AND ci.deleted = 0
+        ORDER BY cd.deadline_date ASC, cd.priority DESC
+    </select>
+
+    <!-- 查询已逾期的期限 -->
+    <select id="selectOverdueDeadlines" resultType="com.legal.government.entity.CaseDeadline">
+        SELECT cd.* FROM case_deadline cd
+        INNER JOIN case_info ci ON ci.id = cd.case_id
+        WHERE cd.deadline_date <![CDATA[ < ]]> #{today}
+          AND cd.status = 'PENDING'
+          AND ci.status <![CDATA[ != ]]> 'CLOSED'
+          AND ci.status <![CDATA[ != ]]> 'ARCHIVED'
+          AND cd.deleted = 0
+          AND ci.deleted = 0
+        ORDER BY cd.deadline_date ASC
+    </select>
+
+    <!-- 根据阶段代码查询期限 -->
+    <select id="selectByStageCode" resultType="com.legal.government.entity.CaseDeadline">
+        SELECT * FROM case_deadline
+        WHERE case_id = #{caseId}
+          AND stage_code = #{stageCode}
+        ORDER BY node_order ASC
+    </select>
+
+</mapper>

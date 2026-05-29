@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.CaseDocumentDeadlineMapper">
+
+    <!-- 获取用户在指定日期范围内的文书期限 -->
+    <select id="selectByHandlerIdAndDateRange" resultType="com.legal.government.entity.CaseDocumentDeadline">
+        SELECT * FROM case_document_deadline
+        WHERE handler_id = #{handlerId}
+          AND deadline_date BETWEEN #{startDate} AND #{endDate}
+          AND deleted = 0
+        ORDER BY deadline_date ASC
+    </select>
+
+    <!-- 获取案件的文书期限列表 -->
+    <select id="selectByCaseId" resultType="com.legal.government.entity.CaseDocumentDeadline">
+        SELECT * FROM case_document_deadline
+        WHERE case_id = #{caseId}
+          AND deleted = 0
+        ORDER BY deadline_date ASC
+    </select>
+
+    <!-- 获取即将到期的文书期限 -->
+    <select id="selectUpcomingDeadlines" resultType="com.legal.government.entity.CaseDocumentDeadline">
+        SELECT * FROM case_document_deadline
+        WHERE handler_id = #{handlerId}
+          AND deadline_date BETWEEN #{currentDate} AND #{days}
+          AND status = 'PENDING'
+          AND deleted = 0
+        ORDER BY deadline_date ASC
+    </select>
+
+    <!-- 获取超期的文书期限 -->
+    <select id="selectOverdueDeadlines" resultType="com.legal.government.entity.CaseDocumentDeadline">
+        SELECT * FROM case_document_deadline
+        WHERE handler_id = #{handlerId}
+          AND deadline_date <![CDATA[ < ]]> #{currentDate}
+          AND status = 'PENDING'
+          AND deleted = 0
+        ORDER BY deadline_date ASC
+    </select>
+
+</mapper>

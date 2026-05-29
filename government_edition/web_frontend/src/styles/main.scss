@@ -1,0 +1,60 @@
+// 政府版全局样式变量
+@import './variables.scss';
+
+// 主题色
+$primary-color: #1a365d;
+$secondary-color: #2d5a87;
+$accent-color: #409eff;
+
+// 功能色
+$success-color: #67c23a;
+$warning-color: #e6a23c;
+$danger-color: #f56c6c;
+$info-color: #909399;
+
+// 文字颜色
+$text-primary: #333333;
+$text-secondary: #666666;
+$text-placeholder: #999999;
+$text-disabled: #c0c4cc;
+
+// 背景色
+$bg-primary: #ffffff;
+$bg-secondary: #f5f7fa;
+$bg-light: #f0f2f5;
+
+// 边框
+$border-color: #e4e7ed;
+$border-radius: 4px;
+
+// 阴影
+$box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+
+// 布局
+$header-height: 60px;
+$sidebar-width: 200px;
+$content-padding: 20px;
+
+// 过渡
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// 工具类
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin multi-ellipsis($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

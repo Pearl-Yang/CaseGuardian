@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.DocumentContradictionMapper">
+    
+    <!-- 查询案件的所有矛盾记录（按创建时间倒序） -->
+    <select id="selectByCaseId" resultType="com.legal.government.entity.DocumentContradiction">
+        SELECT * FROM document_contradiction
+        WHERE case_id = #{caseId}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 根据文档ID查询相关的矛盾记录（文档1或文档2） -->
+    <select id="selectByDocumentId" resultType="com.legal.government.entity.DocumentContradiction">
+        SELECT * FROM document_contradiction
+        WHERE (document_id_1 = #{documentId} OR document_id_2 = #{documentId})
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 根据状态查询矛盾记录 -->
+    <select id="selectByStatus" resultType="com.legal.government.entity.DocumentContradiction">
+        SELECT * FROM document_contradiction
+        WHERE status = #{status}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 根据严重程度查询矛盾记录 -->
+    <select id="selectBySeverity" resultType="com.legal.government.entity.DocumentContradiction">
+        SELECT * FROM document_contradiction
+        WHERE severity = #{severity}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+    
+</mapper>

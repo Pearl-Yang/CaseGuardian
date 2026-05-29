@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.DocumentComparisonHistoryMapper">
+    
+    <!-- 查询案件的所有对比历史记录（按时间倒序） -->
+    <select id="selectByCaseId" resultType="com.legal.government.entity.DocumentComparisonHistory">
+        SELECT * FROM document_comparison_history
+        WHERE case_id = #{caseId}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 查询用户的所有对比历史记录 -->
+    <select id="selectByUserId" resultType="com.legal.government.entity.DocumentComparisonHistory">
+        SELECT * FROM document_comparison_history
+        WHERE user_id = #{userId}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 查询文档的所有对比历史记录 -->
+    <select id="selectByDocumentId" resultType="com.legal.government.entity.DocumentComparisonHistory">
+        SELECT * FROM document_comparison_history
+        WHERE document_id = #{documentId}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+    
+</mapper>

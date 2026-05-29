@@ -1,0 +1,29 @@
+<view class="practice-container">
+  <view class="category-tabs">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view class="tab-item {{ currentCategory === item.value ? 'active' : '' }}" 
+            wx:for="{{ categories }}" wx:key="value"
+            bindtap="switchCategory" data-value="{{ item.value }}">
+        {{ item.label }}
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="question-list">
+    <view class="question-item" wx:for="{{ questions }}" wx:key="id" bindtap="startPractice" data-id="{{ item.id }}">
+      <view class="question-type">
+        <text>{{ item.typeText }}</text>
+        <view class="difficulty level-{{ item.difficulty }}">{{ item.difficultyText }}</view>
+      </view>
+      <view class="question-content">{{ item.content }}</view>
+      <view class="question-meta">
+        <text>{{ item.category }}</text>
+        <text>{{ item.createTime }}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{ questions.length === 0 }}" class="empty-state">
+      <text>暂无题目</text>
+    </view>
+  </view>
+</view>

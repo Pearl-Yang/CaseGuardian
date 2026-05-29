@@ -1,0 +1,121 @@
+/* 全局样式 */
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 28rpx;
+  color: #303133;
+  line-height: 1.5;
+}
+
+/* 通用容器 */
+.container {
+  padding: 20rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  color: #333;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.btn-secondary {
+  background: #f5f7fa;
+  color: #666;
+  border-radius: 8rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+
+.tag-success { background: #f6ffed; color: #52c41a; }
+.tag-warning { background: #fffbe6; color: #faad14; }
+.tag-error { background: #fff1f0; color: #f5222d; }
+.tag-info { background: #e6f7ff; color: #1890ff; }
+
+/* 间距工具类 */
+.mt-sm { margin-top: 16rpx; }
+.mt-md { margin-top: 20rpx; }
+.mt-lg { margin-top: 24rpx; }
+.mb-sm { margin-bottom: 16rpx; }
+.mb-md { margin-bottom: 20rpx; }
+.mb-lg { margin-bottom: 24rpx; }
+
+/* 文字工具类 */
+.text-primary { color: #1a365d; }
+.text-success { color: #67c23a; }
+.text-warning { color: #e6a23c; }
+.text-danger { color: #f56c6c; }
+.text-info { color: #909399; }
+
+.text-center { text-align: center; }
+.text-bold { font-weight: bold; }
+
+/* 布局工具类 */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1; }
+.gap-sm { gap: 16rpx; }
+.gap-md { gap: 20rpx; }
+.gap-lg { gap: 24rpx; }
+
+/* 空状态 */
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  padding: 100rpx 0;
+  
+  .empty-icon {
+    font-size: 100rpx;
+    margin-bottom: 24rpx;
+  }
+  
+  .empty-text {
+    font-size: 28rpx;
+    color: #909399;
+    margin-bottom: 12rpx;
+  }
+  
+  .empty-hint {
+    font-size: 24rpx;
+    color: #c0c4cc;
+  }
+}
+
+/* 加载状态 */
+.loading-more {
+  @include flex-center;
+  padding: 30rpx;
+  color: #909399;
+  font-size: 24rpx;
+}

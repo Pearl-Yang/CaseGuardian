@@ -1,0 +1,155 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/dashboard/index",
+      "style": {
+        "navigationBarTitleText": "数据看板",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/case-monitor/index",
+      "style": {
+        "navigationBarTitleText": "案件流程监控",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/case-detail/index",
+      "style": {
+        "navigationBarTitleText": "案件详情"
+      }
+    },
+    {
+      "path": "pages/risk-warning/index",
+      "style": {
+        "navigationBarTitleText": "风险预警",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/rules-config/index",
+      "style": {
+        "navigationBarTitleText": "规则配置",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationBarTitleText": "统计分析",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/knowledge/index",
+      "style": {
+        "navigationBarTitleText": "法律知识库",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/case-library/index",
+      "style": {
+        "navigationBarTitleText": "案例库",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/competition/index",
+      "style": {
+        "navigationBarTitleText": "知识竞赛",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "个人中心"
+      }
+    },
+    {
+      "path": "pages/process-monitor/index",
+      "style": {
+        "navigationBarTitleText": "办案流程监控",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/process-detail/index",
+      "style": {
+        "navigationBarTitleText": "流程详情"
+      }
+    },
+    {
+      "path": "pages/document-scan/index",
+      "style": {
+        "navigationBarTitleText": "文书扫描"
+      }
+    },
+    {
+      "path": "pages/document-editor/index",
+      "style": {
+        "navigationBarTitleText": "文书编辑",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "青朗法治",
+    "navigationBarBackgroundColor": "#1a365d",
+    "backgroundColor": "#f5f7fa"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1a365d",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/dashboard.png",
+        "selectedIconPath": "static/tabbar/dashboard-active.png"
+      },
+      {
+        "pagePath": "pages/knowledge/index",
+        "text": "知识",
+        "iconPath": "static/tabbar/knowledge.png",
+        "selectedIconPath": "static/tabbar/knowledge-active.png"
+      },
+      {
+        "pagePath": "pages/case-library/index",
+        "text": "案例",
+        "iconPath": "static/tabbar/case.png",
+        "selectedIconPath": "static/tabbar/case-active.png"
+      },
+      {
+        "pagePath": "pages/competition/index",
+        "text": "竞赛",
+        "iconPath": "static/tabbar/competition.png",
+        "selectedIconPath": "static/tabbar/competition-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/profile.png",
+        "selectedIconPath": "static/tabbar/profile-active.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+<view class="hall-container">
+  <view class="banner">
+    <swiper indicator-dots circular autoplay interval="3000">
+      <swiper-item wx:for="{{ banners }}" wx:key="id">
+        <image src="{{ item.image }}" mode="aspectFill" class="banner-image"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-btn" bindtap="goPractice">
+      <view class="action-icon">📚</view>
+      <text>开始练习</text>
+    </view>
+    <view class="action-btn" bindtap="goContest">
+      <view class="action-icon">🏆</view>
+      <text>参加竞赛</text>
+    </view>
+    <view class="action-btn" bindtap="goRank">
+      <view class="action-icon">📊</view>
+      <text>查看排行</text>
+    </view>
+    <view class="action-btn" bindtap="goWrongBook">
+      <view class="action-icon">📖</view>
+      <text>错题本</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门竞赛</text>
+      <text class="section-more" bindtap="goContest">全部 ›</text>
+    </view>
+    <scroll-view scroll-x class="competition-scroll">
+      <view class="competition-card" wx:for="{{ hotCompetitions }}" wx:key="id" bindtap="viewCompetition" data-id="{{ item.id }}">
+        <view class="comp-title">{{ item.title }}</view>
+        <view class="comp-info">
+          <text>{{ item.startTime }}</text>
+          <text class="participants">{{ item.participants }}人参加</text>
+        </view>
+        <view class="comp-status status-{{ item.status }}">{{ item.statusText }}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">学习进度</text>
+    </view>
+    <view class="progress-card">
+      <view class="progress-item">
+        <text>今日学习</text>
+        <text class="progress-value">{{ progress.todayStudy }}分钟</text>
+      </view>
+      <view class="progress-item">
+        <text>本周学习</text>
+        <text class="progress-value">{{ progress.weekStudy }}分钟</text>
+      </view>
+      <view class="progress-item">
+        <text>累计学习</text>
+        <text class="progress-value">{{ progress.totalStudy }}分钟</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.TodoItemMapper">
+
+    <!-- 统计用户今天的待办事项数量 -->
+    <select id="countTodayTodos" resultType="long">
+        SELECT COUNT(*) FROM todo_item
+        WHERE user_id = #{userId}
+          AND due_date = #{today}
+          AND status = 'TODO'
+          AND deleted = 0
+    </select>
+
+    <!-- 查找逾期的待办事项 -->
+    <select id="selectOverdueTodos" resultType="com.legal.government.entity.TodoItem">
+        SELECT * FROM todo_item
+        WHERE due_date <![CDATA[ < ]]> #{today}
+          AND status = 'TODO'
+          AND deleted = 0
+        ORDER BY due_date ASC, priority DESC
+    </select>
+
+</mapper>

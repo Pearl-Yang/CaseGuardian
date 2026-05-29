@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.CaseStageMapper">
+
+    <!-- 根据案件ID查询所有阶段 -->
+    <select id="selectByCaseId" resultType="com.legal.government.entity.CaseStage">
+        SELECT * FROM case_stage
+        WHERE case_id = #{caseId}
+        ORDER BY stage_order ASC
+    </select>
+
+    <!-- 根据案件ID和阶段代码查询 -->
+    <select id="selectByCaseIdAndCode" resultType="com.legal.government.entity.CaseStage">
+        SELECT * FROM case_stage
+        WHERE case_id = #{caseId}
+          AND stage_code = #{stageCode}
+        LIMIT 1
+    </select>
+
+    <!-- 查询案件的当前阶段 -->
+    <select id="selectCurrentStage" resultType="com.legal.government.entity.CaseStage">
+        SELECT cs.* FROM case_stage cs
+        INNER JOIN case_info ci ON ci.id = cs.case_id
+        WHERE cs.case_id = #{caseId}
+          AND ci.status <![CDATA[ != ]]> 'CLOSED'
+          AND ci.status <![CDATA[ != ]]> 'ARCHIVED'
+        ORDER BY cs.stage_order ASC
+        LIMIT 1
+    </select>
+
+    <!-- 批量更新阶段状态 -->
+    <update id="batchUpdateStatus">
+        UPDATE case_stage
+        SET status = #{status},
+            update_time = NOW()
+        WHERE case_id = #{caseId}
+          AND deleted = 0
+    </update>
+
+</mapper>

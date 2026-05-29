@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.CaseInfoMapper">
+
+    <!-- 根据承办人ID查询案件 -->
+    <select id="selectByHandlerId" resultType="com.legal.government.entity.CaseInfo">
+        SELECT * FROM case_info
+        WHERE handler_id = #{handlerId}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据承办人姓名模糊查询 -->
+    <select id="selectByHandlerName" resultType="com.legal.government.entity.CaseInfo">
+        SELECT * FROM case_info
+        WHERE handler_name LIKE CONCAT('%', #{handlerName}, '%')
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据部门ID查询案件 -->
+    <select id="selectByDepartmentId" resultType="com.legal.government.entity.CaseInfo">
+        SELECT * FROM case_info
+        WHERE department_id = #{departmentId}
+          AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据案件分类统计数量 -->
+    <select id="countByCategory" resultType="map">
+        SELECT
+            case_category AS category,
+            COUNT(*) AS count
+        FROM case_info
+        WHERE deleted = 0
+        <if test="departmentId != null">
+            AND department_id = #{departmentId}
+        </if>
+        GROUP BY case_category
+        ORDER BY count DESC
+    </select>
+
+    <!-- 根据案件编号查询 -->
+    <select id="selectByCaseNo" resultType="com.legal.government.entity.CaseInfo">
+        SELECT * FROM case_info
+        WHERE case_no = #{caseNo}
+          AND deleted = 0
+        LIMIT 1
+    </select>
+
+    <!-- 根据状态统计数量 -->
+    <select id="countByStatus" resultType="long">
+        SELECT COUNT(*) FROM case_info
+        WHERE status = #{status}
+          AND deleted = 0
+        <if test="departmentId != null">
+            AND department_id = #{departmentId}
+        </if>
+    </select>
+
+    <!-- 统计各状态案件数量 -->
+    <select id="countByAllStatus" resultType="map">
+        SELECT status, COUNT(*) AS count
+        FROM case_info
+        WHERE deleted = 0
+        <if test="departmentId != null">
+            AND department_id = #{departmentId}
+        </if>
+        GROUP BY status
+    </select>
+
+</mapper>

@@ -1,0 +1,18 @@
+{
+  "name": "legal-intelligence-platform",
+  "version": "1.0.0",
+  "description": "青朗法治智能法律服务平台 - 多版本统一管理",
+  "private": true,
+  "workspaces": [
+    "government_edition/web_frontend",
+    "government_edition/backend",
+    "university_edition/*"
+  ],
+  "scripts": {
+    "dev:gov-be": "cd government_edition/backend && mvn spring-boot:run",
+    "dev:gov-web": "cd government_edition/web_frontend && npm run dev",
+    "dev:uni-be": "cd university_edition/backend && mvn spring-boot:run",
+    "dev:uni-web": "cd university_edition/web_frontend && npm run dev",
+    "build:all": "npm run build:gov-be && npm run build:gov-web && npm run build:uni-be && npm run build:uni-web"
+  }
+}

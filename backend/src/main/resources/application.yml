@@ -1,0 +1,155 @@
+# ============================================
+# 检察院文书校验与管理系统 - 后端项目
+# Spring Boot 3.2 + MyBatis-Plus + PostgreSQL
+# ============================================
+
+# 服务配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  tomcat:
+    max-threads: 200
+    accept-count: 100
+
+spring:
+  application:
+    name: lawyer-assistant-document
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/lawyer_assistant
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password: ${REDIS_PASSWORD:}
+    database: 0
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 100MB
+  
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.lawyer.document.entity
+  global-config:
+    db-config:
+      id-type: assign_id
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+# 分页插件配置
+page:
+  max-page-size: 100
+  default-page-size: 20
+
+# 文书校验配置
+validation:
+  # 是否开启自动校验
+  auto-validate: true
+  # 校验超时时间(毫秒)
+  timeout: 30000
+  # 最大并发校验数
+  max-concurrent: 5
+  # 规则配置
+  rules:
+    # 是否启用所有校验
+    enabled: true
+    # 校验类型配置
+    types:
+      CONSISTENCY:
+        enabled: true
+        async: false
+      GRAMMAR_LAW:
+        enabled: true
+        async: true
+      FORMAT_TEXT:
+        enabled: true
+        async: true
+      ELEMENT_COMPLETE:
+        enabled: true
+        async: false
+      PROCEDURE:
+        enabled: true
+        async: false
+
+# 工作流配置
+workflow:
+  engine: flowable
+  async-executor-enabled: true
+  job-executor-activate: false
+
+# 文件存储配置
+storage:
+  type: local  # local/minio/oss
+  local:
+    path: /data/documents
+    base-url: /files
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: documents
+  oss:
+    endpoint: 
+    access-key: 
+    secret-key: 
+    bucket: 
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.lawyer.document: DEBUG
+    com.lawyer.document.validator: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/lawyer-assistant.log
+    max-size: 100MB
+    max-history: 30
+
+# Actuator配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

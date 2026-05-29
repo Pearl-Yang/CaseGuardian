@@ -1,0 +1,3700 @@
+{
+  "name": "JianGuanJia Legal Platform API",
+  "version": "1.0.0",
+  "description": "Legal Platform API Documentation",
+  "generatedAt": "2026-04-22T17:23:59.042090",
+  "controllers": [
+    {
+      "name": "AIAssistantController",
+      "path": "/api/ai-assistant",
+      "description": "AI助手控制器",
+      "tags": "AIAssistant",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 智能问答 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 文档质量检查 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 获取相似案例 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 查询法律依据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 生成法律文书 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 分析案件 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 生成学习路径 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/ai-assistant",
+          "summary": "/**",
+          "description": "/** 预测案件结果 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "AssessmentController",
+      "path": "/assessment",
+      "description": "考核管理控制器 权限说明： - 案件管理部门(CASE_MANAGER)：查看全院考核数据，管理全院考核 - 部门负责人(DEPT_HEAD)：管理本部门考核，审批承办人考核 - 承办人(CASE_HANDLER)：仅查看本人考核 - 系统管理员(ADMIN)：拥有所有权限",
+      "tags": "Assessment",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 生成单个承办人考核 案件管理部门和部门负责人可生成 /",
+          "parameters": [
+            {
+              "name": "handlerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId",
+              "default_value": null
+            },
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 批量生成考核 仅系统管理员可批量生成 /",
+          "parameters": [
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 分页查询考核列表 案件管理部门：查看全院 部门负责人：查看本部门 承办人：查看本人 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 根据ID获取考核详情 案件管理部门：查看全院 部门负责人：查看本部门 承办人：查看本人 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 获取考核明细（案件得分详情） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 提交考核 案件管理部门和部门负责人可提交 /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 确认考核 案件管理部门和部门负责人可确认 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 归档考核 仅系统管理员可归档 /",
+          "parameters": [
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            },
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            },
+            {
+              "name": "quarter",
+              "param_type": "Integer",
+              "required": false,
+              "description": "quarter",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 删除考核 仅系统管理员可删除 /",
+          "parameters": [
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            },
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            },
+            {
+              "name": "quarter",
+              "param_type": "Integer",
+              "required": false,
+              "description": "quarter",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 获取承办人考核统计 案件管理部门、部门负责人可查看 /",
+          "parameters": [
+            {
+              "name": "handlerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 获取部门考核等级分布 案件管理部门和部门负责人可查看 /",
+          "parameters": [
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            },
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 导出考核报表 案件管理部门和部门负责人可导出 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/assessment",
+          "summary": "/**",
+          "description": "/** 获取待考核的承办人列表 案件管理部门和部门负责人可查看 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "AuthController",
+      "path": "/v1/auth",
+      "description": "认证控制器 - 处理用户登录、注册等认证相关请求",
+      "tags": "Auth",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/auth",
+          "summary": "/**",
+          "description": "/** 用户登录 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/v1/auth",
+          "summary": "/**",
+          "description": "/** 用户注册 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/v1/auth",
+          "summary": "/**",
+          "description": "/** 获取当前用户信息 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/v1/auth",
+          "summary": "/**",
+          "description": "/** 退出登录 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "CardFillController",
+      "path": "/api/card-fill",
+      "description": "案卡回填控制器",
+      "tags": "CardFill",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 上传文书并触发自动回填 /",
+          "parameters": [
+            {
+              "name": "caseId",
+              "param_type": "String",
+              "required": true,
+              "description": "caseId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 批量上传文书 /",
+          "parameters": [
+            {
+              "name": "caseId",
+              "param_type": "String",
+              "required": true,
+              "description": "caseId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 手动触发回填 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 查询回填结果 /",
+          "parameters": [
+            {
+              "name": "reviewer",
+              "param_type": "String",
+              "required": true,
+              "description": "reviewer",
+              "default_value": null
+            },
+            {
+              "name": "comment",
+              "param_type": "String",
+              "required": false,
+              "description": "comment",
+              "default_value": null
+            },
+            {
+              "name": "reviewer",
+              "param_type": "String",
+              "required": true,
+              "description": "reviewer",
+              "default_value": null
+            },
+            {
+              "name": "version1",
+              "param_type": "Integer",
+              "required": false,
+              "description": "version1",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 查询案件的最新回填记录 /",
+          "parameters": [
+            {
+              "name": "reviewer",
+              "param_type": "String",
+              "required": true,
+              "description": "reviewer",
+              "default_value": null
+            },
+            {
+              "name": "comment",
+              "param_type": "String",
+              "required": false,
+              "description": "comment",
+              "default_value": null
+            },
+            {
+              "name": "reviewer",
+              "param_type": "String",
+              "required": true,
+              "description": "reviewer",
+              "default_value": null
+            },
+            {
+              "name": "version1",
+              "param_type": "Integer",
+              "required": false,
+              "description": "version1",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 查询案件的版本历史 /",
+          "parameters": [
+            {
+              "name": "reviewer",
+              "param_type": "String",
+              "required": true,
+              "description": "reviewer",
+              "default_value": null
+            },
+            {
+              "name": "comment",
+              "param_type": "String",
+              "required": false,
+              "description": "comment",
+              "default_value": null
+            },
+            {
+              "name": "reviewer",
+              "param_type": "String",
+              "required": true,
+              "description": "reviewer",
+              "default_value": null
+            },
+            {
+              "name": "version1",
+              "param_type": "Integer",
+              "required": false,
+              "description": "version1",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 人工确认回填（批量审核通过） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 确认单个回填记录 /",
+          "parameters": [
+            {
+              "name": "recordId",
+              "param_type": "Long",
+              "required": true,
+              "description": "recordId",
+              "default_value": null
+            },
+            {
+              "name": "reviewer",
+              "param_type": "String",
+              "required": true,
+              "description": "reviewer",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 驳回回填 /",
+          "parameters": [
+            {
+              "name": "recordId",
+              "param_type": "Long",
+              "required": true,
+              "description": "recordId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 获取待审核列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 获取低置信度任务 /",
+          "parameters": [
+            {
+              "name": "version1",
+              "param_type": "Integer",
+              "required": false,
+              "description": "version1",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 获取统计信息 /",
+          "parameters": [
+            {
+              "name": "version1",
+              "param_type": "Integer",
+              "required": false,
+              "description": "version1",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 比较两个版本的回填差异 /",
+          "parameters": [
+            {
+              "name": "caseId",
+              "param_type": "Long",
+              "required": true,
+              "description": "caseId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/card-fill",
+          "summary": "/**",
+          "description": "/** 人工修正单个字段 /",
+          "parameters": [
+            {
+              "name": "recordId",
+              "param_type": "Long",
+              "required": true,
+              "description": "recordId",
+              "default_value": null
+            },
+            {
+              "name": "fieldCode",
+              "param_type": "String",
+              "required": true,
+              "description": "fieldCode",
+              "default_value": null
+            },
+            {
+              "name": "correctedValue",
+              "param_type": "String",
+              "required": true,
+              "description": "correctedValue",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "CaseAssetController",
+      "path": "/asset",
+      "description": "案件财物控制器",
+      "tags": "CaseAsset",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 获取案件财物列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 根据ID获取财物 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 创建财物 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 更新财物 /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 删除财物 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 批量删除财物 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 获取案件财物统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 获取财物总价值 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 获取即将到期财物 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 批量更新财物状态 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/asset",
+          "summary": "/**",
+          "description": "/** 导出财物清单 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "CaseController",
+      "path": "/case",
+      "description": "案件管理控制器 权限说明： - 案件管理部门(CASE_MANAGER)：可查看全院案件 - 部门负责人(DEPT_HEAD)：可查看本部门案件 - 承办人(CASE_HANDLER)：仅可查看本人承办案件 - 系统管理员(ADMIN)：拥有所有权限",
+      "tags": "Case",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 分页查询案件列表 案件管理部门：查看全院 部门负责人：查看本部门 承办人：查看本人 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取案件详情 所有角色均可查看（需在方法内做数据权限校验） /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            },
+            {
+              "name": "caseInfo",
+              "param_type": "CaseInfo",
+              "required": true,
+              "description": "Request Body",
+              "default_value": null
+            },
+            {
+              "name": "stageCode",
+              "param_type": "String",
+              "required": true,
+              "description": "stageCode",
+              "default_value": null
+            },
+            {
+              "name": "startDate",
+              "param_type": "String",
+              "required": false,
+              "description": "startDate",
+              "default_value": null
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": "CaseInfo",
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 创建案件 案件管理部门和部门负责人可创建 /",
+          "parameters": [
+            {
+              "name": "caseInfo",
+              "param_type": "CaseInfo",
+              "required": true,
+              "description": "Request Body",
+              "default_value": null
+            },
+            {
+              "name": "caseInfo",
+              "param_type": "CaseInfo",
+              "required": true,
+              "description": "Request Body",
+              "default_value": null
+            },
+            {
+              "name": "stageCode",
+              "param_type": "String",
+              "required": true,
+              "description": "stageCode",
+              "default_value": null
+            },
+            {
+              "name": "startDate",
+              "param_type": "String",
+              "required": false,
+              "description": "startDate",
+              "default_value": null
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": "CaseInfo",
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 更新案件 案件管理部门可更新任意案件 部门负责人可更新本部门案件 承办人可更新本人承办案件 /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            },
+            {
+              "name": "caseInfo",
+              "param_type": "CaseInfo",
+              "required": true,
+              "description": "Request Body",
+              "default_value": null
+            },
+            {
+              "name": "stageCode",
+              "param_type": "String",
+              "required": true,
+              "description": "stageCode",
+              "default_value": null
+            },
+            {
+              "name": "startDate",
+              "param_type": "String",
+              "required": false,
+              "description": "startDate",
+              "default_value": null
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": "CaseInfo",
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 删除案件 仅案件管理部门和系统管理员可删除 /",
+          "parameters": [
+            {
+              "name": "stageCode",
+              "param_type": "String",
+              "required": true,
+              "description": "stageCode",
+              "default_value": null
+            },
+            {
+              "name": "startDate",
+              "param_type": "String",
+              "required": false,
+              "description": "startDate",
+              "default_value": null
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取案件的所有阶段 /",
+          "parameters": [
+            {
+              "name": "stageCode",
+              "param_type": "String",
+              "required": true,
+              "description": "stageCode",
+              "default_value": null
+            },
+            {
+              "name": "startDate",
+              "param_type": "String",
+              "required": false,
+              "description": "startDate",
+              "default_value": null
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取案件的当前阶段 /",
+          "parameters": [
+            {
+              "name": "stageCode",
+              "param_type": "String",
+              "required": true,
+              "description": "stageCode",
+              "default_value": null
+            },
+            {
+              "name": "startDate",
+              "param_type": "String",
+              "required": false,
+              "description": "startDate",
+              "default_value": null
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 更新案件阶段 /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            },
+            {
+              "name": "stageCode",
+              "param_type": "String",
+              "required": true,
+              "description": "stageCode",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 推进案件到下一阶段 /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取案件期限概览 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取案件进度百分比 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 结案 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 归档 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            },
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取个人待办案件（进行中） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取个人已结案案件 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 根据承办人姓名查询案件 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取部门案件列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取案件统计信息 案件管理部门：全院统计 部门负责人：本部门统计 承办人：个人统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/case",
+          "summary": "/**",
+          "description": "/** 获取个人案件统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "CaseDocumentController",
+      "path": "/api/case-document",
+      "description": "案件文档管理控制器 提供文档版本管理、对比、矛盾检测等API接口",
+      "tags": "CaseDocument",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 创建文档 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 提交新版本 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 获取版本历史 /",
+          "parameters": [
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            },
+            {
+              "name": "versionNumber",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionNumber",
+              "default_value": null
+            },
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            },
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 获取指定版本 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 对比两个版本 /",
+          "parameters": [
+            {
+              "name": "documentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "documentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 获取当前版本 /",
+          "parameters": [
+            {
+              "name": "versionNumber",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionNumber",
+              "default_value": null
+            },
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            },
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 撤销到指定版本 /",
+          "parameters": [
+            {
+              "name": "documentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "documentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 获取案件的所有文档 /",
+          "parameters": [
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            },
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 更新审批状态 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 获取矛盾检测记录 /",
+          "parameters": [
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            },
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 标记矛盾状态 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 手动添加矛盾记录 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 对比分析（对比两个版本的差异并返回详细信息） /",
+          "parameters": [
+            {
+              "name": "documentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "documentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 检测案件中的所有矛盾 /",
+          "parameters": [
+            {
+              "name": "versionFrom",
+              "param_type": "Integer",
+              "required": true,
+              "description": "versionFrom",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-document",
+          "summary": "/**",
+          "description": "/** 风险分析 /",
+          "parameters": [
+            {
+              "name": "documentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "documentId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "CasePanoramaController",
+      "path": "/api/case-panorama",
+      "description": "案件全景地图控制器 提供案件全流程可视化的API接口",
+      "tags": "CasePanorama",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/case-panorama",
+          "summary": "/**",
+          "description": "/** 获取案件全景地图数据 /",
+          "parameters": [
+            {
+              "name": "checkerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "checkerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-panorama",
+          "summary": "/**",
+          "description": "/** 初始化案件阶段（创建新案件时调用） /",
+          "parameters": [
+            {
+              "name": "caseId",
+              "param_type": "Long",
+              "required": true,
+              "description": "caseId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/api/case-panorama",
+          "summary": "/**",
+          "description": "/** 更新阶段状态 /",
+          "parameters": [
+            {
+              "name": "stageId",
+              "param_type": "Long",
+              "required": true,
+              "description": "stageId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-panorama",
+          "summary": "/**",
+          "description": "/** 阶段自查 /",
+          "parameters": [
+            {
+              "name": "stageId",
+              "param_type": "Long",
+              "required": true,
+              "description": "stageId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/api/case-panorama",
+          "summary": "/**",
+          "description": "/** 完成阶段 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-panorama",
+          "summary": "/**",
+          "description": "/** 获取所有预警阶段 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-panorama",
+          "summary": "/**",
+          "description": "/** 获取案件阶段统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "CaseSummaryController",
+      "path": "/api/case-summary",
+      "description": "案件AI智能总结评价控制器 提供案件结案时的AI评价接口",
+      "tags": "CaseSummary",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 生成案件AI总结评价 POST /api/case-summary/generate /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 异步生成案件总结 POST /api/case-summary/generate-async /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 获取案件总结评价 GET /api/case-summary/{caseId} /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 批量生成案件总结 POST /api/case-summary/batch-generate /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 获取办理效率统计 GET /api/case-summary/efficiency-statistics /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 获取质量排行榜 GET /api/case-summary/leaderboard /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 获取案件总结历史 GET /api/case-summary/history /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/case-summary",
+          "summary": "/**",
+          "description": "/** 删除案件总结 DELETE /api/case-summary/{id} /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "DashboardController",
+      "path": "/dashboard",
+      "description": "数据大屏控制器",
+      "tags": "Dashboard",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取数据大屏概览统计（部门负责人视角） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取案件趋势数据（按月份） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取案件类型分布 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取部门负责人专属数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取案件受理人专属数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取文件管理统计数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取财物统计（案件级别） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/dashboard",
+          "summary": "/**",
+          "description": "/** 获取实时数据（WebSocket或轮询） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "DataCockpitController",
+      "path": "/api/cockpit",
+      "description": "数据驾驶舱控制器 提供三维度管理的统计数据接口",
+      "tags": "DataCockpit",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/cockpit",
+          "summary": "/**",
+          "description": "/** 获取驾驶舱概览数据 /",
+          "parameters": [
+            {
+              "name": "endDate",
+              "param_type": "String",
+              "required": false,
+              "description": "endDate",
+              "default_value": null
+            },
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": false,
+              "description": "userId",
+              "default_value": null
+            },
+            {
+              "name": "level",
+              "param_type": "String",
+              "required": false,
+              "description": "level",
+              "default_value": "college"
+            },
+            {
+              "name": "deptId",
+              "param_type": "Long",
+              "required": false,
+              "description": "deptId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/cockpit",
+          "summary": "/**",
+          "description": "/** 获取学习管理维度数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/cockpit",
+          "summary": "/**",
+          "description": "/** 获取案件管理维度数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/cockpit",
+          "summary": "/**",
+          "description": "/** 获取质量管理维度数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/cockpit",
+          "summary": "/**",
+          "description": "/** 获取下钻数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/cockpit",
+          "summary": "/**",
+          "description": "/** 获取研判会商列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "DocumentAutoGenerateController",
+      "path": "/api/document-auto",
+      "description": "文书自动生成控制器",
+      "tags": "DocumentAutoGenerate",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 获取文书模板列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 获取模板详情 /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": false,
+              "description": "userId",
+              "default_value": "1"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 获取模板变量定义 /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": false,
+              "description": "userId",
+              "default_value": "1"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 预览生成的文书（不保存） /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": false,
+              "description": "userId",
+              "default_value": "1"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 生成文书并保存 /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": false,
+              "description": "userId",
+              "default_value": "1"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 获取模板分类列表 /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": false,
+              "description": "userId",
+              "default_value": "1"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 根据案件ID获取推荐模板 /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": false,
+              "description": "userId",
+              "default_value": "1"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 从案件数据填充模板变量 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 保存模板 /",
+          "parameters": [
+            {
+              "name": "template",
+              "param_type": "DocumentTemplate",
+              "required": true,
+              "description": "Request Body",
+              "default_value": null
+            }
+          ],
+          "requestBody": "DocumentTemplate",
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/document-auto",
+          "summary": "/**",
+          "description": "/** 初始化默认模板 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "EvaluationController",
+      "path": "/api/evaluation",
+      "description": "智能预评控制器 提供AI质量检查的API接口",
+      "tags": "Evaluation",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 启动预评任务（案件提交时自动触发） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 手动触发预评 /",
+          "parameters": [
+            {
+              "name": "reviewerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "reviewerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 停止预评任务 /",
+          "parameters": [
+            {
+              "name": "reviewerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "reviewerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取任务详情 /",
+          "parameters": [
+            {
+              "name": "reviewerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "reviewerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取案件的所有问题 /",
+          "parameters": [
+            {
+              "name": "reviewerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "reviewerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取任务的问题列表 /",
+          "parameters": [
+            {
+              "name": "reviewerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "reviewerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 处理问题 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 解决问题 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 忽略问题 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取预评任务列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 人工复核任务 /",
+          "parameters": [
+            {
+              "name": "taskId",
+              "param_type": "Long",
+              "required": true,
+              "description": "taskId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取评查报告 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取质量检查规则列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取规则统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/evaluation",
+          "summary": "/**",
+          "description": "/** 获取待处理问题列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "FrequentIssueController",
+      "path": "/api/frequent-issues",
+      "description": "多发问题汇总控制器 提供多发问题的查询、统计和分析接口",
+      "tags": "FrequentIssue",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 获取多发问题列表 支持按部门、案件类型、时间段筛选 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 获取多发问题汇总统计数据 综合视图，包含多维度统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 按部门统计多发问题 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 按案件类型统计多发问题 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 获取某个问题的典型案例列表 用于办案借鉴参考 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 获取多发问题趋势分析 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 获取问题等级分布 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/frequent-issues",
+          "summary": "/**",
+          "description": "/** 获取问题处理情况统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "IndicatorController",
+      "path": "/indicator",
+      "description": "考核指标控制器",
+      "tags": "Indicator",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 获取所有考核指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 获取所有指标（包括禁用） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 根据代码查询指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 创建考核指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 更新考核指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 删除考核指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 更新指标权重 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 重新排序指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 启用/禁用指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 获取指标权重配置 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/indicator",
+          "summary": "/**",
+          "description": "/** 初始化默认指标 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "MessageController",
+      "path": "/message",
+      "description": "消息推送控制器 提供消息的发送、查询、标记已读等功能",
+      "tags": "Message",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 获取用户消息列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 获取未读消息数 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 获取消息详情 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 发送消息 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 发送案件相关消息 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 标记消息已读 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 批量标记已读 /",
+          "parameters": [
+            {
+              "name": "pageSize",
+              "param_type": "Integer",
+              "required": true,
+              "description": "pageSize",
+              "default_value": "10"
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 删除消息 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 批量删除消息 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/message",
+          "summary": "/**",
+          "description": "/** 获取系统通知 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "SummaryController",
+      "path": "/summary",
+      "description": "考核汇总控制器",
+      "tags": "Summary",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 生成/更新考核汇总 /",
+          "parameters": [
+            {
+              "name": "handlerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId",
+              "default_value": null
+            },
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 批量生成汇总 /",
+          "parameters": [
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 查询承办人考核汇总 /",
+          "parameters": [
+            {
+              "name": "handlerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 查询部门排名 /",
+          "parameters": [
+            {
+              "name": "departmentId",
+              "param_type": "Long",
+              "required": true,
+              "description": "departmentId",
+              "default_value": null
+            },
+            {
+              "name": "assessmentType",
+              "param_type": "String",
+              "required": true,
+              "description": "assessmentType",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 获取考核趋势分析 /",
+          "parameters": [
+            {
+              "name": "handlerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 对比分析两个承办人 /",
+          "parameters": [
+            {
+              "name": "handlerId1",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId1",
+              "default_value": null
+            },
+            {
+              "name": "handlerId2",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId2",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 导出汇总报表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 刷新历史汇总数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/summary",
+          "summary": "/**",
+          "description": "/** 获取承办人最新考核汇总 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "TimeLimitController",
+      "path": "/time-limit",
+      "description": "案件时效控制器 权限说明： - 案件管理部门(CASE_MANAGER)：管理全院时效，查看全院超期情况 - 部门负责人(DEPT_HEAD)：管理本部门时效，查看本部门超期情况 - 承办人(CASE_HANDLER)：管理本人承办案件时效 - 系统管理员(ADMIN)：拥有所有权限",
+      "tags": "TimeLimit",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 创建案件时效记录 承办人和部门负责人可创建 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 批量创建时效记录 仅系统管理员可批量创建 /",
+          "parameters": [
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": false,
+              "description": "year",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 根据案件ID查询时效 所有角色均可查看（需在方法内做数据权限校验） /",
+          "parameters": [
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": false,
+              "description": "year",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 更新时效记录 承办人可更新本人案件，案件管理部门可更新所有 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 计算合规得分 案件管理部门、部门负责人可计算 /",
+          "parameters": [
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": false,
+              "description": "year",
+              "default_value": null
+            },
+            {
+              "name": "year",
+              "param_type": "Integer",
+              "required": true,
+              "description": "year",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 查询承办人所有超期案件 案件管理部门可查看全院，部门负责人可查看本部门 /",
+          "parameters": [
+            {
+              "name": "handlerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 获取承办人时效统计 案件管理部门、部门负责人可查看 /",
+          "parameters": [
+            {
+              "name": "handlerId",
+              "param_type": "Long",
+              "required": true,
+              "description": "handlerId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 生成时效报告 案件管理部门、部门负责人可生成 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 获取全院时效概览 仅案件管理部门可查看 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 获取部门时效概览 案件管理部门和部门负责人可查看 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/time-limit",
+          "summary": "/**",
+          "description": "/** 批量更新所有案件的合规得分 仅系统管理员可操作 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "TodoController",
+      "path": "/todo",
+      "description": "待办事项控制器 提供个人待办的管理功能",
+      "tags": "Todo",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 获取用户的待办事项列表（分页） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 获取用户的待办事项（不分页） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 获取今日待办 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 获取逾期待办 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 获取待办统计 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 获取指定案件的待办事项 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 创建待办事项 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 更新待办事项 /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 完成任务 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 取消待办事项 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 批量完成任务 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 批量取消待办 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 获取即将到期的待办（未来3天） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/todo",
+          "summary": "/**",
+          "description": "/** 标记待办已提醒 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    },
+    {
+      "name": "UserController",
+      "path": "/user",
+      "description": "用户控制器",
+      "tags": "User",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 获取用户列表（分页） /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 根据ID获取用户 /",
+          "parameters": [
+            {
+              "name": "oldPassword",
+              "param_type": "String",
+              "required": true,
+              "description": "oldPassword",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 创建用户 /",
+          "parameters": [
+            {
+              "name": "oldPassword",
+              "param_type": "String",
+              "required": true,
+              "description": "oldPassword",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "PUT",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 更新用户 /",
+          "parameters": [
+            {
+              "name": "id",
+              "param_type": "Long",
+              "required": true,
+              "description": "id",
+              "default_value": null
+            },
+            {
+              "name": "oldPassword",
+              "param_type": "String",
+              "required": true,
+              "description": "oldPassword",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 删除用户（逻辑删除） /",
+          "parameters": [
+            {
+              "name": "oldPassword",
+              "param_type": "String",
+              "required": true,
+              "description": "oldPassword",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "DELETE",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 批量删除用户 /",
+          "parameters": [
+            {
+              "name": "oldPassword",
+              "param_type": "String",
+              "required": true,
+              "description": "oldPassword",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 修改密码 /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": true,
+              "description": "userId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 重置密码 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "POST",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 启用/禁用用户 /",
+          "parameters": [
+            {
+              "name": "userId",
+              "param_type": "Long",
+              "required": true,
+              "description": "userId",
+              "default_value": null
+            }
+          ],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 获取部门负责人列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 获取案件受理人列表 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 统计用户数据 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        },
+        {
+          "method": "GET",
+          "path": "/user",
+          "summary": "/**",
+          "description": "/** 获取当前用户信息 /",
+          "parameters": [],
+          "requestBody": null,
+          "responseType": "JSON",
+          "permissions": []
+        }
+      ]
+    }
+  ]
+}

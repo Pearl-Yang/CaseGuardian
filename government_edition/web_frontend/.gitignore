@@ -1,0 +1,42 @@
+# node_modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 构建输出
+dist/
+dist-ssr/
+*.local
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 日志
+logs
+*.log
+
+# 测试
+coverage/
+.nyc_output
+
+# 后端
+target/
+*.jar
+*.war
+*.ear
+
+# 小程序
+unpackage/

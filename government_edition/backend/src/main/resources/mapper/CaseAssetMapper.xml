@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.CaseAssetMapper">
+
+    <!-- 根据案件ID查询财物列表 -->
+    <select id="selectByCaseId" resultType="com.legal.government.entity.CaseAsset">
+        SELECT * FROM case_asset
+        WHERE case_id = #{caseId}
+        AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据财物类型统计数量 -->
+    <select id="countByAssetType" resultType="map">
+        SELECT asset_type AS type, COUNT(*) AS count
+        FROM case_asset
+        WHERE case_id = #{caseId}
+        AND deleted = 0
+        GROUP BY asset_type
+    </select>
+
+    <!-- 根据财物状态统计数量 -->
+    <select id="countByStatus" resultType="map">
+        SELECT status, COUNT(*) AS count
+        FROM case_asset
+        WHERE case_id = #{caseId}
+        AND deleted = 0
+        GROUP BY status
+    </select>
+
+    <!-- 统计财物总价值 -->
+    <select id="sumTotalValue" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(actual_value), 0) AS total_value
+        FROM case_asset
+        WHERE case_id = #{caseId}
+        AND deleted = 0
+    </select>
+
+    <!-- 根据保管人查询财物 -->
+    <select id="selectByCustodian" resultType="com.legal.government.entity.CaseAsset">
+        SELECT * FROM case_asset
+        WHERE custodian = #{custodian}
+        AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 查询即将到期财物（保管超期） -->
+    <select id="selectExpiringAssets" resultType="com.legal.government.entity.CaseAsset">
+        SELECT * FROM case_asset
+        WHERE release_date IS NOT NULL
+        AND release_date <![CDATA[ <= ]]> DATE_ADD(NOW(), INTERVAL #{daysBefore} DAY)
+        AND status IN ('frozen', 'seized')
+        AND deleted = 0
+        ORDER BY release_date ASC
+    </select>
+
+</mapper>

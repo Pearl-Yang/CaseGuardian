@@ -1,0 +1,38 @@
+# 项目配置文件
+
+# 应用配置
+APP_NAME = "检察案件监控系统"
+APP_VERSION = "1.0.0"
+DEBUG = true
+
+# 服务器配置
+[server]
+host = "0.0.0.0"
+port = 3000
+read_timeout = 10
+write_timeout = 10
+
+# 数据库配置（当前使用JSON文件，可替换为MySQL）
+[database]
+type = "json"  # 可选: mysql, postgres, mongodb
+host = "localhost"
+port = 3306
+username = "root"
+password = ""
+database = "prosecution_monitor"
+
+# JWT配置
+[jwt]
+secret = "your-secret-key-change-this-in-production"
+expire = 86400  # 24小时
+
+# 算法引擎配置
+[ai]
+enabled = true
+model_path = "./models"
+confidence_threshold = 0.7
+
+# 预警规则默认配置
+[rules]
+deadline_warning_days = 3
+auto_refresh_interval = 300  # 5分钟

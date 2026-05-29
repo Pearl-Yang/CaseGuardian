@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.legal.government.mapper.UserMapper">
+
+    <!-- 根据用户名查询用户 -->
+    <select id="selectByUsername" resultType="com.legal.government.entity.User">
+        SELECT * FROM sys_user
+        WHERE username = #{username}
+        AND deleted = 0
+    </select>
+
+    <!-- 根据部门查询用户列表 -->
+    <select id="selectByDepartment" resultType="com.legal.government.entity.User">
+        SELECT * FROM sys_user
+        WHERE department = #{department}
+        AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据角色查询用户列表 -->
+    <select id="selectByRole" resultType="com.legal.government.entity.User">
+        SELECT * FROM sys_user
+        WHERE role = #{role}
+        AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 统计各部门用户数量 -->
+    <select id="countByDepartment" resultType="map">
+        SELECT
+            department,
+            COUNT(*) AS user_count
+        FROM sys_user
+        WHERE deleted = 0
+        GROUP BY department
+        ORDER BY user_count DESC
+    </select>
+
+    <!-- 统计各角色用户数量 -->
+    <select id="countByRole" resultType="map">
+        SELECT
+            role,
+            COUNT(*) AS user_count
+        FROM sys_user
+        WHERE deleted = 0
+        GROUP BY role
+        ORDER BY user_count DESC
+    </select>
+
+    <!-- 查询部门负责人列表 -->
+    <select id="selectDepartmentHeads" resultType="com.legal.government.entity.User">
+        SELECT * FROM sys_user
+        WHERE is_department_head = 1
+        AND status = 1
+        AND deleted = 0
+        ORDER BY department, create_time DESC
+    </select>
+
+    <!-- 查询案件受理人列表 -->
+    <select id="selectCaseHandlers" resultType="com.legal.government.entity.User">
+        SELECT * FROM sys_user
+        WHERE role = 'CASE_HANDLER'
+        AND status = 1
+        AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 更新用户最后登录时间 -->
+    <update id="updateLastLoginTime">
+        UPDATE sys_user
+        SET last_login_time = #{loginTime},
+            update_time = NOW()
+        WHERE id = #{userId}
+        AND deleted = 0
+    </update>
+
+    <!-- 根据案件ID查询处理人信息 -->
+    <select id="selectHandlerByCaseId" resultType="com.legal.government.entity.User">
+        SELECT u.* FROM sys_user u
+        INNER JOIN case_info c ON u.id = c.handler_id
+        WHERE c.id = #{caseId}
+        AND u.deleted = 0
+    </select>
+
+</mapper>
